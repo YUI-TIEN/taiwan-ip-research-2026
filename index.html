@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台灣動漫遊戲 IP 孵育研究｜2016-2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171614;
+      --muted: #66615a;
+      --line: #ded8cd;
+      --paper: #f7f3eb;
+      --panel: #fffdf8;
+      --red: #b73535;
+      --teal: #0e756c;
+      --gold: #b87818;
+      --blue: #295c9f;
+      --green: #4f7b3d;
+      --shadow: 0 10px 30px rgba(35, 28, 18, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.58;
+    }
+    header {
+      padding: 28px 22px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fffaf1;
+    }
+    .wrap { width: min(1440px, calc(100% - 32px)); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: 0;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .sub {
+      max-width: 980px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    button.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    main { padding: 22px 0 42px; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .note b { display: block; margin-bottom: 5px; }
+    .note span { color: var(--muted); font-size: 14px; }
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 7px;
+    }
+    .section-title h2 { margin: 0; font-size: 20px; letter-spacing: 0; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      min-height: 276px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 276px;
+      background: #ece4d5;
+      border-right: 1px solid var(--line);
+    }
+    .visual img {
+      width: 100%;
+      height: 100%;
+      max-height: 330px;
+      object-fit: contain;
+      padding: 8px;
+      display: block;
+    }
+    .visual .fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 28px;
+      color: #fff;
+      background: linear-gradient(135deg, #b73535, #0e756c);
+    }
+    .visual.broken img { display: none; }
+    .visual.broken .fallback { display: flex; }
+    .body { padding: 13px 14px 12px; min-width: 0; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      background: #fff;
+    }
+    .anime { color: var(--red); border-color: #e3b5b0; }
+    .game { color: var(--blue); border-color: #b4c9e9; }
+    .sea { color: var(--teal); border-color: #9bd5ce; }
+    .small { color: var(--green); border-color: #bdd5b5; }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    .fact {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .body ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .body li { margin: 4px 0; }
+    .source {
+      display: inline-block;
+      margin-top: 9px;
+      color: var(--blue);
+      font-weight: 750;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .source:hover { text-decoration: underline; }
+    .playbook {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .playbook .note { box-shadow: none; }
+    .compact-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--ink);
+    }
+    .sources {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .sources a { color: var(--blue); }
+    @media (max-width: 1180px) {
+      .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 20px, 720px); }
+      header { padding-inline: 10px; }
+      .summary, .grid, .playbook { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 132px minmax(0, 1fr); min-height: 250px; }
+      .visual { min-height: 250px; }
+      .body { padding: 11px; }
+      h3 { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">2016-2026 IP 研究樣本｜動漫與遊戲並重｜台灣孵育方向</p>
+      <h1>能在日本與東南亞被理解、又不被西方排斥的動漫遊戲 IP，該從哪裡長出來</h1>
+      <p class="sub">本頁先做資料整理，不替你擅自決策。樣本刻意避開單一美式超英/Netflix 偏誤，也不把命題改成全遊戲；取樣含日本動漫、亞洲手遊、法國/韓國/印尼等非主要國家案例，方便看「台灣能借鏡的結構」。</p>
+      <div class="toolbar">
+        <button class="active">全部樣本已展開</button>
+        <button>動漫/漫畫</button>
+        <button>遊戲主體</button>
+        <button>東南亞強相關</button>
+        <button>非主要國家/中小團隊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-label="研究結論">
+      <div class="note"><b>1. 不是「台灣元素越多越好」</b><span>成功 IP 通常先有清楚角色慾望、可重複的世界規則、可二創的辨識符號；地域性要變成世界觀燃料，不是觀光簡報。</span></div>
+      <div class="note"><b>2. 日本吃完成度，東南亞吃社群與情緒</b><span>日本市場重角色設計、敘事節奏、工藝感；東南亞更重手機可近性、社交/競技、可分享角色與在地活動。</span></div>
+      <div class="note"><b>3. 西方不排斥亞洲性，排斥難懂與廉價化</b><span>《鬼滅》《咒術》《原神》《遠征33》都不是去文化化，而是把風格做到清楚、規則做到可進入。</span></div>
+      <div class="note"><b>4. 台灣最適合做「角色驅動 + 遊戲可玩 + 動漫可追」</b><span>先做能運作的角色群與核心玩法，再把漫畫/短動畫當作放大入口，而不是先做龐大設定集。</span></div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>全球級動漫與跨媒體樣本</h2>
+        <p>近十年仍在擴張，證明亞洲敘事能跨區域。</p>
+      </div>
+      <div class="grid">
+        <article class="card" data-tags="anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/0/09/Demon_Slayer_-_Kimetsu_no_Yaiba%2C_volume_1.jpg" alt="鬼滅之刃主視覺" loading="lazy"><div class="fallback">鬼滅之刃</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動漫/漫畫</span><span class="tag">日本</span><span class="tag">2019+</span></div>
+            <h3>鬼滅之刃</h3>
+            <p class="fact">電影票房與漫畫銷量證明：簡單情緒核心 + 高規格視覺，可以把少年漫畫推成全民事件。</p>
+            <ul><li>成功訊號：劇場版成為日本影史級票房案例。</li><li>可借鏡：家族創傷、隊伍制服、武器流派都極易辨識。</li></ul>
+            <a class="source" href="https://www.boxofficemojo.com/title/tt11032374/" target="_blank" rel="noreferrer">來源：Box Office Mojo</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/4/46/Jujutsu_kaisen.jpg" alt="咒術迴戰主視覺" loading="lazy"><div class="fallback">咒術迴戰</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動漫/漫畫</span><span class="tag">日本</span><span class="tag">黑暗少年</span></div>
+            <h3>咒術迴戰</h3>
+            <p class="fact">把「詛咒」做成戰鬥系統與都市恐怖語彙，兼具少年漫畫入口與成年觀眾的殘酷感。</p>
+            <ul><li>成功訊號：漫畫發行量破億級，動畫全球串流強。</li><li>可借鏡：抽象能量系統要能變成戰鬥規則。</li></ul>
+            <a class="source" href="https://www.thepopverse.com/comics-jujutsu-kaisen-reaches-100-million-copies-in-circulation-weekly-shonen-jump-manga-anime" target="_blank" rel="noreferrer">來源：Popverse</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/5/51/Spy_Family_vol_1.jpg" alt="SPY x FAMILY 主視覺" loading="lazy"><div class="fallback">SPY x FAMILY</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動漫/漫畫</span><span class="tag">日本</span><span class="tag">家庭喜劇</span></div>
+            <h3>SPY x FAMILY</h3>
+            <p class="fact">把間諜、殺手、超能力小孩壓進家庭喜劇，使高概念題材變得親民。</p>
+            <ul><li>成功訊號：漫畫、動畫、電影、合作商品都能擴張。</li><li>可借鏡：台灣題材可用「假家庭/雙重身份」降低文化門檻。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Spy_%C3%97_Family" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/6/60/Frieren_Beyond_Journey%27s_End.jpg" alt="葬送的芙莉蓮主視覺" loading="lazy"><div class="fallback">芙莉蓮</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動漫/漫畫</span><span class="tag">日本</span><span class="tag">後冒險</span></div>
+            <h3>葬送的芙莉蓮</h3>
+            <p class="fact">不是打倒魔王，而是魔王死後的時間感與情感遲到；老類型用新視角重生。</p>
+            <ul><li>成功訊號：動畫播出後國際口碑極高。</li><li>可借鏡：台灣可從「事件之後」切入，不必硬拼世界末日。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Frieren" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/c/c6/Blue_Lock_manga_volume_1.png" alt="BLUE LOCK 主視覺" loading="lazy"><div class="fallback">BLUE LOCK</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動漫/漫畫</span><span class="tag">日本</span><span class="tag">運動漫畫</span></div>
+            <h3>BLUE LOCK</h3>
+            <p class="fact">將足球改寫為生存競賽與自我中心修煉，讓運動題材更像戰鬥番。</p>
+            <ul><li>成功訊號：世界盃週期與動畫熱度相互放大。</li><li>可借鏡：台灣可把競技項目做成角色心理戰，而非只做比賽。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Blue_Lock" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="anime sea">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Solo_Leveling_Volume_1_Cover.jpg" alt="Solo Leveling 主視覺" loading="lazy"><div class="fallback">Solo Leveling</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動漫/漫畫</span><span class="tag sea">韓國</span><span class="tag">Webtoon</span></div>
+            <h3>Solo Leveling</h3>
+            <p class="fact">韓國網漫用遊戲化成長、地下城與爽感節奏，成功進入日本動畫與全球平台。</p>
+            <ul><li>成功訊號：Webtoon -> 小說 -> 動畫跨媒體。</li><li>可借鏡：台灣若做遊戲 IP，漫畫敘事可直接吃「升級規則」。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Solo_Leveling" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>遊戲主體與亞洲手遊樣本</h2>
+        <p>不是全部改成遊戲，而是看「遊戲如何反哺角色與世界」。</p>
+      </div>
+      <div class="grid">
+        <article class="card" data-tags="game anime sea">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5d/Genshin_Impact_logo.svg/330px-Genshin_Impact_logo.svg.png" alt="原神標誌" loading="lazy"><div class="fallback">原神</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag anime">動漫風</span><span class="tag sea">亞洲泛用</span></div>
+            <h3>原神</h3>
+            <p class="fact">跨平台開放世界 + 角色抽卡 + 國家文化模組，讓中國公司做出全球動漫遊戲標竿。</p>
+            <ul><li>成功訊號：Sensor Tower 指其行動端營收達數十億美元級。</li><li>可借鏡：文化元素要做成地區、音樂、角色與玩法，不是貼符號。</li></ul>
+            <a class="source" href="https://sensortower.com/blog/genshin-impact-mobile-two-years-analysis" target="_blank" rel="noreferrer">來源：Sensor Tower</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game anime sea">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/7f/Honkai_Star_Rail_%28logo%29.png/330px-Honkai_Star_Rail_%28logo%29.png" alt="崩壞星穹鐵道標誌" loading="lazy"><div class="fallback">星穹鐵道</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag anime">動漫風</span><span class="tag">回合制</span></div>
+            <h3>崩壞：星穹鐵道</h3>
+            <p class="fact">用列車旅行串接星球篇章，回合制不阻礙全球化，重點在角色與版本節奏。</p>
+            <ul><li>成功訊號：上線後長期位居多國手遊營收榜。</li><li>可借鏡：台灣可用「移動基地」串接島嶼、都市、異界。</li></ul>
+            <a class="source" href="https://app.sensortower.com/overview/63e5633fded9c9175b7fca1e" target="_blank" rel="noreferrer">來源：Sensor Tower App Overview</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/Zenless_Zone_Zero_curved_box_logo.svg/330px-Zenless_Zone_Zero_curved_box_logo.svg.png" alt="絕區零標誌" loading="lazy"><div class="fallback">絕區零</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag anime">動漫風</span><span class="tag">都市潮流</span></div>
+            <h3>絕區零</h3>
+            <p class="fact">把都市街區、店鋪、角色團隊與動作關卡做成強烈品牌語氣。</p>
+            <ul><li>成功訊號：HoYoverse 以第三套美術語言切分市場。</li><li>可借鏡：台灣最能做的是街區氣味、夜市、廟埕、地下文化的類型化。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Zenless_Zone_Zero" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/a/aa/Arknights_icon.png" alt="明日方舟主視覺" loading="lazy"><div class="fallback">明日方舟</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag anime">動漫風</span><span class="tag">塔防</span></div>
+            <h3>明日方舟</h3>
+            <p class="fact">末世醫療、感染者政治、動物特徵角色，構成可長期更新的嚴肅世界觀。</p>
+            <ul><li>成功訊號：手遊、動畫、音樂、周邊形成多線營運。</li><li>可借鏡：嚴肅議題可進入商業 IP，但必須有好看的角色承載。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Arknights" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game sea">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/7d/Honor_of_Kings_logo.png/330px-Honor_of_Kings_logo.png" alt="王者榮耀標誌" loading="lazy"><div class="fallback">王者榮耀</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag sea">東南亞</span><span class="tag">MOBA</span></div>
+            <h3>王者榮耀 / Honor of Kings</h3>
+            <p class="fact">高頻社交競技、英雄池與造型營收，是東南亞手機市場不可忽視的玩法型 IP。</p>
+            <ul><li>成功訊號：Sensor Tower 2026 月報列全球手遊營收前段。</li><li>可借鏡：東南亞需要低門檻社交玩法，不只需要故事。</li></ul>
+            <a class="source" href="https://sensortower.com/blog/top-10-worldwide-mobile-games-by-revenue-and-downloads-in-january-2026" target="_blank" rel="noreferrer">來源：Sensor Tower</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game sea">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/7/72/New_Mobile_Legends_Bang_Bang_2020_Logo.png" alt="Mobile Legends 標誌" loading="lazy"><div class="fallback">MLBB</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag sea">東南亞</span><span class="tag">MOBA</span></div>
+            <h3>Mobile Legends: Bang Bang</h3>
+            <p class="fact">在印尼、菲律賓等地形成電競、社群與在地活動循環。</p>
+            <ul><li>成功訊號：SEA 手遊報告多次列為區域長青代表。</li><li>可借鏡：若目標東南亞，營運節奏與在地社群比一次性世界觀更重要。</li></ul>
+            <a class="source" href="https://sensortower.com/blog/southeast-asian-mobile-game-market-insights-2024" target="_blank" rel="noreferrer">來源：Sensor Tower SEA</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game anime">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/31/Umamusume_Pretty_Derby_game_cover.jpg/330px-Umamusume_Pretty_Derby_game_cover.jpg" alt="賽馬娘主視覺" loading="lazy"><div class="fallback">賽馬娘</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag anime">動漫風</span><span class="tag">日本</span></div>
+            <h3>賽馬娘 Pretty Derby</h3>
+            <p class="fact">把真實賽馬史轉譯成偶像、養成與競賽，證明冷門題材能靠角色擬人化翻身。</p>
+            <ul><li>成功訊號：遊戲、動畫、音樂演出互相導流。</li><li>可借鏡：台灣民俗、運動、職人、歷史物件也能角色化。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Umamusume%3A_Pretty_Derby" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game anime small">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/5/5a/Clair_Obscur%2C_Expedition_33_Cover_1.webp" alt="Clair Obscur Expedition 33 主視覺" loading="lazy"><div class="fallback">Expedition 33</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag small">法國</span><span class="tag">JRPG語法</span></div>
+            <h3>Clair Obscur: Expedition 33</h3>
+            <p class="fact">法國團隊用 JRPG 與歐洲美術語彙結合，成為 2025 年代表性 RPG。</p>
+            <ul><li>成功訊號：The Game Awards 2025 年度遊戲。</li><li>可借鏡：台灣不用假裝日本；可學其「外國人理解 JRPG 後再本土化」。</li></ul>
+            <a class="source" href="https://thegameawards.com/winners/game-of-the-year" target="_blank" rel="noreferrer">來源：The Game Awards</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>非主要國家與中小團隊可借鏡樣本</h2>
+        <p>最接近台灣處境：資源有限，但文化辨識可變成優勢。</p>
+      </div>
+      <div class="grid">
+        <article class="card" data-tags="game sea small">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a8/A_Space_for_the_Unbound.jpg/330px-A_Space_for_the_Unbound.jpg" alt="A Space for the Unbound 主視覺" loading="lazy"><div class="fallback">A Space for the Unbound</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag sea">印尼</span><span class="tag small">中小團隊</span></div>
+            <h3>A Space for the Unbound</h3>
+            <p class="fact">1990 年代印尼小鎮、青春、超自然與像素美術，證明在地日常可以國際化。</p>
+            <ul><li>成功訊號：國際獎項與獨立遊戲社群能見度高。</li><li>可借鏡：台灣街景、校園、廟會與家庭壓力，可做成可玩的青春奇幻。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/A_Space_for_the_Unbound" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="game sea small">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/Coffee_Talk_video_game_cover_art.jpg/330px-Coffee_Talk_video_game_cover_art.jpg" alt="Coffee Talk 主視覺" loading="lazy"><div class="fallback">Coffee Talk</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag game">遊戲主體</span><span class="tag sea">印尼</span><span class="tag small">敘事遊戲</span></div>
+            <h3>Coffee Talk</h3>
+            <p class="fact">以咖啡店談話承載奇幻種族與都市孤獨，低成本也能做出記憶點。</p>
+            <ul><li>成功訊號：續作與全球平台發行。</li><li>可借鏡：台灣可用手搖飲店、深夜食堂、便利商店做敘事節點。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Coffee_Talk_(video_game)" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="anime sea small">
+          <div class="visual"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0d/Trese_%28TV_series%29_poster.jpg/330px-Trese_%28TV_series%29_poster.jpg" alt="Trese 主視覺" loading="lazy"><div class="fallback">Trese</div></div>
+          <div class="body">
+            <div class="meta"><span class="tag anime">動畫/漫畫</span><span class="tag sea">菲律賓</span><span class="tag small">民俗都市</span></div>
+            <h3>Trese</h3>
+            <p class="fact">菲律賓都市傳說與犯罪調查結合，證明東南亞民俗可被包進類型劇。</p>
+            <ul><li>成功訊號：漫畫改編動畫，讓本地神怪進入國際平台。</li><li>可借鏡：台灣妖怪、宮廟、都市傳說應該進入偵探/戰鬥/懸疑框架。</li></ul>
+            <a class="source" href="https://en.wikipedia.org/wiki/Trese_(TV_series)" target="_blank" rel="noreferrer">來源：Wikipedia 條目彙整</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>台灣 IP 孵育的操作框架</h2>
+        <p>這裡是從上面樣本整理出的做法，不是替專案定案。</p>
+      </div>
+      <div class="playbook">
+        <div class="note">
+          <b>題材方向：台灣奇幻，不做觀光台灣</b>
+          <ul class="compact-list">
+            <li>主軸可用「島嶼邊界」「雨季都市」「廟埕契約」「夜市異界」「便利商店中介站」。</li>
+            <li>角色先於設定：一組 5-7 人主角團，每人有慾望、禁忌、武器/能力、可販售輪廓。</li>
+            <li>民俗不照抄，轉成規則：香火、籤詩、符令、陣頭、乩身都要能變成玩法或戰鬥邏輯。</li>
+          </ul>
+        </div>
+        <div class="note">
+          <b>產品形態：先小型遊戲核心，再動畫/漫畫放大</b>
+          <ul class="compact-list">
+            <li>第一階段不做龐大 MMORPG；先做可展示的戰鬥/探索/養成循環。</li>
+            <li>漫畫或短動畫只負責快速建立角色魅力，不承擔全部世界觀解釋。</li>
+            <li>東南亞版要手機友善、社群友善、低門檻；日本版要角色完成度與美術一致性。</li>
+          </ul>
+        </div>
+        <div class="note">
+          <b>美術語言：不要西化，也不要廉價仿日</b>
+          <ul class="compact-list">
+            <li>基底可用動漫角色，但色彩、服裝、道具與場景必須有台灣辨識。</li>
+            <li>關鍵是「一眼可記」：剪影、代表色、武器、職能、表情包都要可二創。</li>
+            <li>避免只做復古懷舊；要讓年輕觀眾覺得這是現在的台灣，不是博物館。</li>
+          </ul>
+        </div>
+        <div class="note">
+          <b>測試順序：先驗證角色與玩法，不先寫百科</b>
+          <ul class="compact-list">
+            <li>先做 10 張角色主視覺、30 秒玩法影片、3 頁漫畫短篇。</li>
+            <li>用台灣、日本、東南亞三組小樣本測：想不想點開、記得誰、是否願意二創。</li>
+            <li>若角色記不住，不要擴寫世界觀；先修角色欲望與視覺符號。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <b>主要參考來源：</b>
+      AJA 日本動畫產業資料 <a href="https://aja.gr.jp/english/japan-anime-data" target="_blank" rel="noreferrer">aja.gr.jp</a>；
+      Sensor Tower 東南亞手遊市場 <a href="https://sensortower.com/blog/southeast-asian-mobile-game-market-insights-2024" target="_blank" rel="noreferrer">sensortower.com</a>；
+      Sensor Tower 原神行動端營收分析 <a href="https://sensortower.com/blog/genshin-impact-mobile-two-years-analysis" target="_blank" rel="noreferrer">sensortower.com</a>；
+      The Game Awards 2025 <a href="https://thegameawards.com/winners/game-of-the-year" target="_blank" rel="noreferrer">thegameawards.com</a>；
+      Steam《Clair Obscur: Expedition 33》頁面 <a href="https://store.steampowered.com/app/1903340/Clair_Obscur_Expedition_33/" target="_blank" rel="noreferrer">steampowered.com</a>；
+      Box Office Mojo《鬼滅之刃劇場版 無限列車篇》 <a href="https://www.boxofficemojo.com/title/tt11032374/" target="_blank" rel="noreferrer">boxofficemojo.com</a>；
+      各 IP 條目與公開資料彙整於卡片來源連結。
+    </section>
+  </main>
+</body>
+</html>
